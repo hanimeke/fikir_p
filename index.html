@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fikir Getachew | Creative Portfolio</title>
+    <!-- Google Fonts for Elegance -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Variables for a controlled, elegant color palette */
+        :root {
+            --color-primary: #008080; /* Deep Teal - New Primary Color */
+            --color-secondary: #F7F5F0; /* Creamy Off-White (kept) */
+            --color-accent: #C9AE5D; /* Soft Gold - New Accent Color */
+            --color-text-dark: #333333; /* Deep Charcoal */
+            --color-text-light: #6B6B6B;
+            --color-shadow: rgba(0, 128, 128, 0.2); /* Soft shadow from primary color */
+
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        /* Base Reset and Styling */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--color-text-dark);
+            background-color: var(--color-secondary);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--color-primary);
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--color-accent);
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+            color: var(--color-primary);
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 50%;
+            height: 3px;
+            background: linear-gradient(to right, var(--color-primary), var(--color-accent));
+            margin-top: 5px;
+            margin-left: 25%;
+        }
+
+        section {
+            padding: 6rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        /* --- Header and Navigation --- */
+        .header {
+            background-color: var(--color-secondary);
+            box-shadow: 0 2px 10px var(--color-shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 5%;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--color-primary);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links a {
+            padding: 0.5rem 1rem;
+            color: var(--color-text-dark);
+            font-weight: 500;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 50%;
+            background-color: var(--color-accent);
+            transition: width 0.3s ease, left 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+            left: 0;
+        }
+
+        /* --- Hero Section --- */
+        #hero {
+            padding: 8rem 5% 6rem;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(145deg, var(--color-secondary) 0%, #FFF8F0 100%);
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-content h1 {
+            font-size: 4.5rem;
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+            line-height: 1.1;
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            color: var(--color-text-light);
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background-color: var(--color-primary);
+            color: var(--color-secondary);
+            border: 2px solid var(--color-primary);
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px var(--color-shadow);
+        }
+
+        .cta-button:hover {
+            background-color: var(--color-secondary);
+            color: var(--color-primary);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px var(--color-shadow);
+        }
+
+        /* --- About Section --- */
+        #about-content {
+            display: flex;
+            align-items: center;
+            text-align: left;
+            gap: 4rem;
+        }
+        
+        .about-text {
+            flex: 2;
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+            color: var(--color-text-dark);
+        }
+
+        .profile-photo-container {
+            flex: 1;
+            padding: 10px;
+            background-color: var(--color-secondary);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px var(--color-shadow);
+            max-width: 300px;
+            min-width: 200px; /* Ensure it stays visible on tablets */
+            margin: 0 auto; /* Center on mobile/small screens */
+        }
+
+        .profile-photo {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 10px;
+            object-fit: cover;
+            aspect-ratio: 1 / 1;
+            /* Placeholder styling */
+            background-color: #E8E5E0;
+            border: 2px dashed var(--color-primary);
+            color: var(--color-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1.2rem;
+            line-height: 1.3;
+            text-align: center;
+        }
+
+        /* The Projects section CSS is no longer needed */
+
+        /* --- Contact Section --- */
+        #contact {
+            padding-bottom: 8rem;
+        }
+
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px var(--color-shadow);
+            text-align: left;
+        }
+
+        .contact-container p {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--color-text-dark);
+        }
+
+        .contact-form label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--color-primary);
+        }
+
+        .contact-form input, 
+        .contact-form textarea {
+            width: 100%;
+            padding: 0.75rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid #E0E0E0;
+            border-radius: 8px;
+            font-family: var(--font-body);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .contact-form input:focus, 
+        .contact-form textarea:focus {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(0, 128, 128, 0.1); /* Updated shadow color */
+            outline: none;
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        /* --- Footer --- */
+        .footer {
+            background-color: var(--color-primary);
+            color: var(--color-secondary);
+            padding: 2rem 5%;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .footer a {
+            color: var(--color-accent);
+            margin: 0 0.5rem;
+        }
+
+        .footer a:hover {
+            color: white;
+        }
+
+        /* --- Responsive Design (Mobile First) --- */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 1rem 5%;
+            }
+
+            .nav-links {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-links a {
+                padding: 0.5rem 0.75rem;
+                font-size: 0.9rem;
+            }
+
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+
+            .hero-content p {
+                font-size: 1.2rem;
+            }
+            
+            #about-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .about-text {
+                order: 2; /* Text below image on mobile */
+            }
+
+            .profile-photo-container {
+                order: 1;
+                margin-bottom: 2rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">Fikir G.</div>
+            <ul class="nav-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <!-- Removed 'Work' link -->
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 1. Hero Section -->
+    <section id="hero">
+        <div class="hero-content">
+            <h1>Creativity, Strategy, and Vision.</h1>
+            <p>Hello, I'm Fikir Getachew—a strategist and creative consultant committed to transforming concepts into beautiful, compelling, and impactful outcomes.</p>
+            <a href="#about" class="cta-button">Explore My Approach</a>
+        </div>
+    </section>
+
+    <!-- 2. About Section -->
+    <section id="about">
+        <h2>About Fikir</h2>
+        <div id="about-content">
+            <div class="profile-photo-container">
+                <!-- Placeholder for Fikir's Photo -->
+                <div class="profile-photo">
+                    Profile Photo <br> Placeholder
+                </div>
+            </div>
+            <div class="about-text">
+                <p>My approach sits at the intersection of aesthetic design and robust strategy. I believe that true elegance in consulting is achieved when meticulous planning meets a refined creative vision.</p>
+                <p>My background is in blending deep organizational insights with intuitive solutions. Whether I'm designing a new brand experience or building a complex growth strategy, my goal is always to deliver outcomes that are not just effective, but truly delightful.</p>
+                <p>Let's collaborate on projects that demand both precision and poetry. My expertise lies in delivering comprehensive digital strategies, creative direction, and thoughtful UI/UX consulting.</p>
+                <a href="#contact" class="cta-button" style="margin-top: 1.5rem;">Get in Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Projects/Work Section - ENTIRE SECTION REMOVED AS REQUESTED -->
+
+    <!-- 4. Contact Section -->
+    <section id="contact">
+        <h2>Let's Connect</h2>
+        <div class="contact-container">
+            <p>Ready to bring your vision to life? I'd love to hear about your next project or collaboration.</p>
+            
+            <form class="contact-form" onsubmit="handleFormSubmit(event)">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name" required placeholder="Fikir Getachew">
+
+                <label for="email">Your Email</label>
+                <input type="email" id="email" name="email" required placeholder="hello@example.com">
+
+                <label for="message">Your Message</label>
+                <textarea id="message" name="message" required placeholder="Tell me about your project..."></textarea>
+                
+                <button type="submit" class="cta-button" style="width: 100%;">Send Message</button>
+            </form>
+            <p id="form-status" style="margin-top: 1.5rem; color: var(--color-primary); font-weight: 600; display: none;"></p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        &copy; 2025 Fikir Getachew. All Rights Reserved. | 
+        <a href="https://linkedin.com/in/fikirgetachew" target="_blank" aria-label="LinkedIn">LinkedIn</a> | 
+        <a href="https://github.com/fikirgetachew" target="_blank" aria-label="GitHub">GitHub</a>
+    </footer>
+
+    <!-- Simple JavaScript for Form Submission Message -->
+    <script>
+        /**
+         * Simple function to handle form submission gracefully without external API calls.
+         * In a real deployment, this would send data to a backend service like Formspree or a serverless function.
+         */
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const form = event.target;
+            const statusMessage = document.getElementById('form-status');
+            
+            statusMessage.style.display = 'block';
+            statusMessage.textContent = 'Sending message...';
+            form.querySelector('button').disabled = true;
+
+            // Simulate network delay
+            setTimeout(() => {
+                statusMessage.textContent = 'Thank you! Your message has been received and Fikir will be in touch soon.';
+                statusMessage.style.backgroundColor = '#E9F5E9'; /* Light success color */
+                statusMessage.style.padding = '10px';
+                statusMessage.style.borderRadius = '8px';
+                form.reset();
+                form.querySelector('button').disabled = false;
+            }, 1500); 
+        }
+
+        // Optional: Smooth scrolling for navigation (already handled by CSS scroll-behavior: smooth, but kept for legacy support)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
